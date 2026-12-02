@@ -33,8 +33,5 @@ Pull requests should follow the following guidelines:
 3. If a refactoring of the structure is needed that touches several sections, then the changes should not change the meaning of the text being restructured.
 
 > [!WARNING]
-> **DO NOT** include a new `Rules.pdf` in your Pull Request (because it is likely result in a conflict). 
+> **DO NOT** include a new `Rules.pdf` in your Pull Request (because it is likely result in a conflict).
 > The `Rules.pdf` will be **automatically** generated and committed to the main branch after the Pull Request is merged.
-
-
-

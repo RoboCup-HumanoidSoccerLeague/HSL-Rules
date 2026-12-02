@@ -76,23 +76,23 @@ Any of the other players may change places with the goalkeeper, provided that:
 \label{sec:design_of_robots}
 Robots participating in the \leaguenameabbr must have a human-like body shape with a torso, head, two arms, and two legs, as well as human-like symmetry and proportions regarding sizes of the body parts and weight distribution.
 
-The robots must be able to stand upright on their feet, to walk on their legs and to be able to recover from a fall (get back to a standing position). 
+The robots must be able to stand upright on their feet, to walk on their legs and to be able to recover from a fall (get back to a standing position).
 
 The only allowed modes of locomotion are bipedal walking, running, and jumping. Soccer related movements such as dribbling, kicking, or other forms of ball handling are also allowed.
 
 The design of the robot's arms, including their length and placement, shall permit arm use and behaviors that are reasonably comparable to those of humans. Examples of permitted uses include assisting in getting up after a fall or picking up and throwing the ball (where otherwise allowed by the rules).
 
-Arm configurations that enable behaviors significantly different from those of humans are not permitted. In particular, 
+Arm configurations that enable behaviors significantly different from those of humans are not permitted. In particular,
 robots must not use their arms to provide continuous support for locomotion, such as walking on arms or using arms as additional legs.
 
 \paragraph{Size Restrictions}
 
 All robots participating in the \leaguenameabbr must comply with the following restrictions:
 
-The length of the legs $H_{leg}$, including the feet, satisfies 0.35{\textperiodcentered}$H_{top}$ ${\leq}$ $H_{leg}$ ${\leq}$ 0.7{\textperiodcentered}$H_{top}$,  where $H_{top}$ is the height of the top of the robot. 
+The length of the legs $H_{leg}$, including the feet, satisfies 0.35{\textperiodcentered}$H_{top}$ ${\leq}$ $H_{leg}$ ${\leq}$ 0.7{\textperiodcentered}$H_{top}$,  where $H_{top}$ is the height of the top of the robot.
 The length of the leg is measured from the first rotating joint where its axis lies in the plane parallel to the standing ground to the tip of the foot.
 
-A classic piece of human anatomy and art history, Leonardo da Vinci’s “Vitruvian Man” famously depicts a man whose arm span is equal to his height, creating a 1:1 ratio. 
+A classic piece of human anatomy and art history, Leonardo da Vinci’s “Vitruvian Man” famously depicts a man whose arm span is equal to his height, creating a 1:1 ratio.
 Therefore, the arm span, $A_{span}$, including the hands, should satisfy 0.8{\textperiodcentered}$H_{top}$ ${\leq}$ $A_{span}$ ${\leq}$ 1.2{\textperiodcentered}$H_{top}$.
 
 Based on $H_{top}$, the following size restrictions apply for each division:
@@ -129,14 +129,14 @@ The following weight restrictions apply for each division:
 
 \sublaw{Approved Standard Platforms}
 \label{sec:approved-standard-platforms}
-The following commercially available robotic platforms are approved for participation in the \leaguenameabbr. 
+The following commercially available robotic platforms are approved for participation in the \leaguenameabbr.
 
 The following are the list of pre-approved standard platforms that require no modifications:
 
 \begin{tblr}{
   width=1.0\linewidth,
   colspec = {Q[l]Q[l]X[l]},
-  row{1}={fg=black, font=\bfseries}, %, 
+  row{1}={fg=black, font=\bfseries}, %,
   hline{2} = {solid},
   hline{3-Y} = {dashed},
   vline{2,3} = {abovepos = -1, belowpos = -1},
@@ -160,7 +160,7 @@ Modifications or additions to the robot hardware are permitted as long as the re
 \sublaw{Sensors}
 \label{sec:sensors}
 
-Teams participating in the \leaguenameabbr competitions are encouraged to equip their robots with sensors that have an equivalent in human senses. 
+Teams participating in the \leaguenameabbr competitions are encouraged to equip their robots with sensors that have an equivalent in human senses.
 These sensors must be placed at a position roughly equivalent to the location of the human's biological sensors.
 
 The sensors and their placement shall be chosen such that they allow the robot a spatial perception similar to humans.
@@ -176,11 +176,11 @@ The sensors are evaluated along the following two general guidelines:
 Generally, \emph{passive sensors} are preferred to \emph{active} sensors that actively emit signals.
 
 \paragraph{Intrinsic Perception and Proprioception}
-Any sensing capability aiming at measuring the internal state of the robot is permitted. 
+Any sensing capability aiming at measuring the internal state of the robot is permitted.
 This includes temperature, current consumed by the motors, joint positions, etc.
 
 \paragraph{Visual Perception}
-The visual sensors, e.g., cameras of the robot shall be arranged such that the combined visual field is \emph{contiguous} and limited to dimensions similar to a human, which corresponds to limitations in the opening angle: horizontal $\leq$ \SI{220}{\degree} and vertical $\leq$ \SI{160}{\degree}. 
+The visual sensors, e.g., cameras of the robot shall be arranged such that the combined visual field is \emph{contiguous} and limited to dimensions similar to a human, which corresponds to limitations in the opening angle: horizontal $\leq$ \SI{220}{\degree} and vertical $\leq$ \SI{160}{\degree}.
 Please note that these ranges may be adjusted to more human-like viewing angles in the future.
 
 The visual sensors shall be located in the head of the robot.
@@ -233,56 +233,56 @@ The use of listed sensors that are considered human-like is encouraged.
 The use of listed sensors that are not considered human-like is accepted, but discouraged and might be prohibited or limited in the future.
 
 \begin{table}[ht]
-	\centering
-	\begin{tblr}{
-	  width=1.0\linewidth,
-	  colspec = {Q[l]Q[l]X[l]},
-	  row{1}={fg=black, font=\bfseries}, %, 
-	  hline{2} = {solid},
-	  hline{3-Y} = {dashed},
-	  vline{2,3} = {abovepos = -1, belowpos = -1},
-	}
-	Sensor Type & Human-Like & Comments \\
-	
-	%Visual Perception
-	RGB camera & yes & opening angle limit: horizontal $\leq$ \SI{180}{\degree}, vertical $\leq$ \SI{140}{\degree}\\
-	Stereo camera & yes & \\
-	Event camera & yes & \\
-	
-	Active RGB-D based on infrared projection & no & discouraged\\
-	Active RGB-D based on time of flight (TOF) & no & discouraged\\
-	
-	% sound perception
-	Microphone array & yes & \\
-	
-	% Orientation
-	Gyro & yes & \\
-	Accelerometer & yes & \\
-	Compass & no & magnetic measurement sensors are not allowed\\ 
-	Integrated inertial measurement units (IMU) & yes & no compass or must be disabled and not used\\
-	
-	% Haptic sensing
-	Force sensors & yes & \\
-	Touch sensors & yes & \\
-	Buttons / Bumpers & yes & \\
-	Capacitive touch sensors & yes & \\
-	
-	% Distance sensing
-	Near range infrared sensor & no & \\
-	Sonar / ultrasound sensors & no & \\
-	1D LIDAR and laser range sensor & no & with limited range \\
-	
-	% Intrinsic sensors
-	Intrinsic sensors  & yes & temperature, current, joint positions, etc. \\
-	\end{tblr}
-	\caption{Summary of approved sensor types.}
-	\label{tab:sensors}
+  \centering
+  \begin{tblr}{
+    width=1.0\linewidth,
+    colspec = {Q[l]Q[l]X[l]},
+    row{1}={fg=black, font=\bfseries}, %,
+    hline{2} = {solid},
+    hline{3-Y} = {dashed},
+    vline{2,3} = {abovepos = -1, belowpos = -1},
+  }
+  Sensor Type & Human-Like & Comments \\
+
+  %Visual Perception
+  RGB camera & yes & opening angle limit: horizontal $\leq$ \SI{180}{\degree}, vertical $\leq$ \SI{140}{\degree}\\
+  Stereo camera & yes & \\
+  Event camera & yes & \\
+
+  Active RGB-D based on infrared projection & no & discouraged\\
+  Active RGB-D based on time of flight (TOF) & no & discouraged\\
+
+  % sound perception
+  Microphone array & yes & \\
+
+  % Orientation
+  Gyro & yes & \\
+  Accelerometer & yes & \\
+  Compass & no & magnetic measurement sensors are not allowed\\
+  Integrated inertial measurement units (IMU) & yes & no compass or must be disabled and not used\\
+
+  % Haptic sensing
+  Force sensors & yes & \\
+  Touch sensors & yes & \\
+  Buttons / Bumpers & yes & \\
+  Capacitive touch sensors & yes & \\
+
+  % Distance sensing
+  Near range infrared sensor & no & \\
+  Sonar / ultrasound sensors & no & \\
+  1D LIDAR and laser range sensor & no & with limited range \\
+
+  % Intrinsic sensors
+  Intrinsic sensors  & yes & temperature, current, joint positions, etc. \\
+  \end{tblr}
+  \caption{Summary of approved sensor types.}
+  \label{tab:sensors}
 \end{table}
 
 \sublaw{Communication}
 \label{sec:communication}
 
-Robots participating in the \leaguenameabbr competitions must act autonomously during a game. 
+Robots participating in the \leaguenameabbr competitions must act autonomously during a game.
 
 Any use of external power supplies, teleoperation, remote control, remote processing, remote sensing, or remote brain of any kind is prohibited.
 
@@ -301,7 +301,7 @@ Communication that causes excessive discomfort to an audience, affects the safet
 \paragraph{Wireless Communications:}
 \label{sec:wireless}
 
-The robots are permitted to communicate through WiFi using built-in wireless adapters. 
+The robots are permitted to communicate through WiFi using built-in wireless adapters.
 
 % technical
 A field is equipped with a wireless access point that must be used for any wireless communication during the game.
@@ -318,36 +318,36 @@ No other \qty{2.4}{\giga\hertz} or \qty{5}{\giga\hertz} radio equipment (includi
 \label{sec:robot-to-robot}
 
 % AP
-Wireless robot-to-robot communication between the robot players is allowed and must use the access points provided by the event organizers. 
+Wireless robot-to-robot communication between the robot players is allowed and must use the access points provided by the event organizers.
 Direct wireless communication between the robots (using the so-called ad-hoc mode) is prohibited.
 
 % protocol
-Messages must be sent via UDP broadcast. 
-Each message's payload size must not exceed \qty{\UDPPacketSize}{\byte}. 
- 
+Messages must be sent via UDP broadcast.
+Each message's payload size must not exceed \qty{\UDPPacketSize}{\byte}.
+
 Each team will be allocated a single UDP port on which to send/receive their team messages.
 Specifically, a team's port will be 10000 plus that team's GameController number.
 
 Unicast communication between robots is prohibited.
 
 % event based
-%Each team is allowed to send a maximum of \UDPPacketLimit{} UDP packets of up to \qty{\UDPPacketSize}{\byte} per game, 
-%in addition to \UDPDebugPacketRate{} packet per second per robot to a single team device on the wired network for debugging purposes 
+%Each team is allowed to send a maximum of \UDPPacketLimit{} UDP packets of up to \qty{\UDPPacketSize}{\byte} per game,
+%in addition to \UDPDebugPacketRate{} packet per second per robot to a single team device on the wired network for debugging purposes
 %(no size constraint for debug packets, but must be within the maximum single UDP packet size).
 
 Each team is allowed to send in total a maximum of \UDPPacketLimit{} messages during a complete game. This limit can change during a game only in these cases:
 
 \begin{itemize}
-	\item For each minute of additional time added by the \emph{Allowance for time lost} rule (see Section \ref{sec:allowance_time_lost}), the limit is immediately increased by 600 packets.
-	\item If the game proceeds to extra time (see Section \ref{sec:permitted_tiebreakers}), the limit is increased by 6000 packets before the beginning of the first half of extra time.
+  \item For each minute of additional time added by the \emph{Allowance for time lost} rule (see Section \ref{sec:allowance_time_lost}), the limit is immediately increased by 600 packets.
+  \item If the game proceeds to extra time (see Section \ref{sec:permitted_tiebreakers}), the limit is increased by 6000 packets before the beginning of the first half of extra time.
 \end{itemize}
 
 
 
 % when to count?
 Only messages sent by the robot players in the following game states count towards the communication limit: \texttt{ready}, \texttt{set} and \texttt{playing}.
-Any messages sent during other game states do not count towards the teams message budget. 
-Limits do not apply during penalty kick shoot-out. 
+Any messages sent during other game states do not count towards the teams message budget.
+Limits do not apply during penalty kick shoot-out.
 
 The number and the size of the messages sent by each team is monitored by the GameController.
 
@@ -367,9 +367,9 @@ The format for the GameController messages and for the responses is defined in t
 
 \paragraph{Debug Communication:}
 
-%in addition to \UDPDebugPacketRate{} packet per second per robot to a single team device on the wired network for debugging purposes 
+%in addition to \UDPDebugPacketRate{} packet per second per robot to a single team device on the wired network for debugging purposes
 %
-Team specific debug information may be sent to an external computer owned by the team. 
+Team specific debug information may be sent to an external computer owned by the team.
 Each robot may send debug information in a single UDP packet to a single team device on the wired network.
 The robot may send at most \UDPDebugPacketRate{} packet(s) per second.
 The size of a single packet is not explicitly restricted, but must be within the maximum single UDP packet size (typically 64kB).
@@ -385,14 +385,14 @@ A player must not use equipment or wear anything that is dangerous to himself or
 
 \paragraph{Physical Stop}
 
-Robot handlers must be able to immediately and physically bring a robot to a safe state at any point in the game (\cf~\Cref{sec:robot_handlers}). 
+Robot handlers must be able to immediately and physically bring a robot to a safe state at any point in the game (\cf~\Cref{sec:robot_handlers}).
 
 It is the responsibility of the teams to ensure that a robot can be physically stopped by their handler in case of emergency.
 
 %Most important is that robot operators are able to bring a robot to a safe state in an emergency.
-%The mechanism used to do this (e.g. emergency button on the robot, remote emergency button) is secondary. 
+%The mechanism used to do this (e.g. emergency button on the robot, remote emergency button) is secondary.
 
-%Robots are encouraged to be equipped with an emergency stop button that makes the robot immediately desist with all motions, or ideally go limp and/or cut power to the actuators. 
+%Robots are encouraged to be equipped with an emergency stop button that makes the robot immediately desist with all motions, or ideally go limp and/or cut power to the actuators.
 
 The team must be able to demonstrate their ability to physically stop their robots on request at any time during the competition.
 
@@ -411,7 +411,7 @@ Robots can be equipped with a remote emergency button.
 A remote emergency button is a device that is not physically attached to the robot and can send a remote signal to the robot causing it to stop all movement and assume a safe posture.
 Each emergency stop button can only be connected to one specific robot.
 
-Manufacturer(s) of standard platform robots may provide a remote emergency button (or functionality) as part of the operating procedures of the robot. Unless otherwise listed in \Cref{sec:approved-standard-platforms} these may be available at all times. 
+Manufacturer(s) of standard platform robots may provide a remote emergency button (or functionality) as part of the operating procedures of the robot. Unless otherwise listed in \Cref{sec:approved-standard-platforms} these may be available at all times.
 
 Where a robot is equipped with a remote emergency button in addition to manufacturer provisions, the remote emergency button should not perform any additional functions.
 
@@ -433,9 +433,9 @@ The robots must comply with the GameController protocol and immediately assume a
 
 Robot bodies must be colored mostly with a neutral color, such as black, gray, white, or silver, and be non-reflective.
 
-Robots must use colored jersey shirts as team markers. A jersey is a tank top-style shirt that may start at the neck and go down to the waistline, and does not cover the arms of the robots. It must cover at least 50\% of the upper body of the robot.  
+Robots must use colored jersey shirts as team markers. A jersey is a tank top-style shirt that may start at the neck and go down to the waistline, and does not cover the arms of the robots. It must cover at least 50\% of the upper body of the robot.
 
-Each robot has a unique jersey number from the set $\{1, 2, 3, \ldots, 20\}$. 
+Each robot has a unique jersey number from the set $\{1, 2, 3, \ldots, 20\}$.
 
 Jerseys must have a primary color that comprises more than half of the jersey. The primary color must be recognizable from the front and back.
 
@@ -453,8 +453,8 @@ Robots must display clear identification numbers (player number): a large number
 The goalkeeper robot must be uniquely marked so that it can be easily distinguished from the other robots on the same team by the referees. Some possible examples of markings:
 
 \begin{itemize}
-	\item A distinct jersey color. The goalkeeper is allowed to wear a jersey with a different primary color from the rest of the team, either by wearing the team's second kit or by introducing a new color entirely. If the goalkeeper does use a distinct jersey color, it must be different from the field players of both teams, and it should also be different from the opposing goalkeeper if possible. Jersey numbers must still be unique among all the robots of one team currently on the field.
-	\item The jersey number. Informing the referees before the game starts of which jersey number will act as the goalkeeper is considered a sufficient marking. The goalkeeper may use any of the allowed jersey numbers.
+  \item A distinct jersey color. The goalkeeper is allowed to wear a jersey with a different primary color from the rest of the team, either by wearing the team's second kit or by introducing a new color entirely. If the goalkeeper does use a distinct jersey color, it must be different from the field players of both teams, and it should also be different from the opposing goalkeeper if possible. Jersey numbers must still be unique among all the robots of one team currently on the field.
+  \item The jersey number. Informing the referees before the game starts of which jersey number will act as the goalkeeper is considered a sufficient marking. The goalkeeper may use any of the allowed jersey numbers.
 \end{itemize}
 
 \paragraph*{Sponsorship logos.}

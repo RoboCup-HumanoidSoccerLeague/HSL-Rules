@@ -26,15 +26,15 @@
         double distance=2pt
       }
     }
-    
+
     % Game States
-    \node [state] (initial)                      {\texttt{initial}};  
+    \node [state] (initial)                      {\texttt{initial}};
     \node [state] (ready)     [above=of initial] {\texttt{ready}};
     \node [state] (set)       [right=of ready]   {\texttt{set}};
     \node [state] (playing)   [right=of set]     {\texttt{playing}};
     \node [state, accepting] (finished)  [right=of playing] {\texttt{finished}};
     \node [state] (penalized) [right=of initial] {\texttt{penalized}};
-    
+
     \node [state, initial, initial where=below, dashed] (safe)      [left=4cm of initial]  {\texttt{safe}};
 
     \node[superstate,
@@ -49,7 +49,7 @@
         (set)      edge [double, double distance=1pt] (playing)
         (playing)  edge (finished)
         (playing)  edge [bend right=45] (ready);
-        
+
     % penalized
     \path
         (initial)  edge (penalized)

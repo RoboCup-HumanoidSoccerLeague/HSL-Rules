@@ -40,7 +40,7 @@ All lines must be of the same width, which must be between 5 and 12 cm.
 \begin{figure}[h]
     \centering
     \input{figs/fields/field_line_names}
-    \caption{Annotated diagram illustrating the standard markings and key areas of a soccer field.}      
+    \caption{Annotated diagram illustrating the standard markings and key areas of a soccer field.}
     \label{fig:field_line_names}
 \end{figure}
 
@@ -58,9 +58,9 @@ The area bounded by these lines and the goal line is the goal area.
 Two lines are drawn at right angles to the goal line; the length and distance from the midpoint of the goal line depend on the division.
 
 These lines extend into the field of play and are joined by a line drawn parallel with the goal line.
-The area bounded by these lines and the goal line is the penalty area. 
+The area bounded by these lines and the goal line is the penalty area.
 
-Within each penalty area, a penalty mark is made. 
+Within each penalty area, a penalty mark is made.
 
 \sublaw{The corner arc}
 \label{sec:corner_arc}
@@ -92,7 +92,7 @@ There are three field sizes that can be used for the proposed divisions, describ
 \end{table}
 
 \Cref{tab:field_dim} shows the dimensions of the S-, M- and L-Fields.
-Diagrams of the three soccer fields are shown in \Cref{fig:field_small,fig:field_medium,fig:field_large}. 
+Diagrams of the three soccer fields are shown in \Cref{fig:field_small,fig:field_medium,fig:field_large}.
 Note that the Middle Division can be played on the S-Field or the M-Field, while the Large Division can be played on both the M-Field and the L-Field.
 More detailed technical drawings are provided in \Cref{sec:technical_drawings}.
 
@@ -105,7 +105,7 @@ Note that measurements are from the outside of the lines as the lines are part o
         width=\linewidth,
         hlines,
         vlines,
-        rows={f}, % align text in the middle 
+        rows={f}, % align text in the middle
         row{1} = {font=\bfseries}, % header
         row{2} = {font=\itshape}, % comments
         column{1} = {font=\bfseries}, % ids
@@ -113,22 +113,22 @@ Note that measurements are from the outside of the lines as the lines are part o
         ID & Description & S-Field  & M-Field  & L-Field \\
            & (all values in meters) & (former KidSize and SPL) & (former AdultSize) & (similar to MSL)\\
 
-        A & Field length                 & 9.0 & 14.0 & 22.0 \\ 
-        B & Field width                  & 6.0 & 9.0 & 14.0 \\ 
+        A & Field length                 & 9.0 & 14.0 & 22.0 \\
+        B & Field width                  & 6.0 & 9.0 & 14.0 \\
         C & Goal length (depth)          & 0.5 to 1.0 & 0.7 to 1.2 & 1.0 to 2.0 \\
         D & Goal width                   & 1.8 to 1.9 & 2.4 to 2.6 & 2.6 to 3.1 \\
-        E & Goal Area length             & 1.0 & 1.0 & 1.0  \\ 
+        E & Goal Area length             & 1.0 & 1.0 & 1.0  \\
         F & Goal Area width              & 3.0 & 4.0 & 5.0  \\
-        G & Penalty Area length          & 2.0 & 3.0 & 3.5  \\ 
+        G & Penalty Area length          & 2.0 & 3.0 & 3.5  \\
         H & Penalty Area width           & 4.0 & 6.0 & 7.0  \\
         I & Penalty Mark distance        & 1.5 & 2.0 & 2.5  \\
         J & Center Circle diameter       & 1.5 & 3.0 & 4.0 \\
-        K & Border strip width (min.)    & \SetCell[c=3]{c} 1.0 & & \\ 
-        L & Corner Arc radius            & none & 0.5 & 1.0 \\ 
+        K & Border strip width (min.)    & \SetCell[c=3]{c} 1.0 & & \\
+        L & Corner Arc radius            & none & 0.5 & 1.0 \\
           & Line width                   & \SetCell[c=2]{c} 0.05 & & 0.12 \\
           & Penalty and center mark size & \SetCell[c=2]{c} 0.10 & & 0.15 \\
     \end{tblr}
-    \caption{Exemplary field dimensions by field type, in meters.}   
+    \caption{Exemplary field dimensions by field type, in meters.}
     \label{tab:field_dim}
 \end{table}
 
@@ -156,8 +156,8 @@ Note that measurements are from the outside of the lines as the lines are part o
 
 \sublaw{Goals}
 \label{sec:goals}
-A goal must be placed on the center of each goal line. 
-A goal consists of two vertical posts equidistant from the corners and joined at the top by a horizontal crossbar. 
+A goal must be placed on the center of each goal line.
+A goal consists of two vertical posts equidistant from the corners and joined at the top by a horizontal crossbar.
 
 The goalposts and crossbar must be made of wood, metal, or other approved material and must not be dangerous to the players.
 
@@ -167,9 +167,9 @@ The goalposts and crossbar of both goals must be of the same shape, which must b
 The goalposts and crossbar must have the same width, which is not less than 7 cm and does not exceed 12 cm.
 The goalposts and the crossbar must be white. Goal nets and any net supports may be white, gray, or black.
 
-Goals must be anchored securely to the ground. 
+Goals must be anchored securely to the ground.
 
-Off-the-shelf goals may be used if they satisfy these requirements. 
+Off-the-shelf goals may be used if they satisfy these requirements.
 
 \begin{table}[h]
     \centering
@@ -209,7 +209,7 @@ This space is intended for all activities necessary for playing, including (but 
 \label{sec:inside_outside}
 A robot is considered \textit{inside} a region of the field if any part of its body is touching the ground inside the region or its boundary lines.
  It is considered \textit{outside} the region only when no part of its body is touching the ground inside the region and its boundary lines.
- 
+
 The ball is considered \textit{inside} a region of the field if any part of it overlaps or touches the boundary lines that define that region, or if it is fully contained within the region, in the air or on the ground. It is considered \textit{outside} the region only when no part of it, or its downwards projection, remains within or on the boundary lines of that region. This definition applies to any designated area of the field, except the goal.
 
 \textbf{Exception for the goal:} The ball is only considered \textit{inside} the goal (and thus a goal is scored) if, and only if, the entire ball has wholly crossed the goal-side edge of the goal line \emph{between the goal posts and below the crossbar}, \ie{} when no part of the ball remains on or above the goal line, and the entire ball is within the volume enclosed by the goal frame and the net.
@@ -218,7 +218,7 @@ The ball is considered \textit{inside} a region of the field if any part of it o
 \label{sec:venue_setup}
 
 Fields may be located close to one another.
-Barriers will not necessarily be constructed between adjacent fields to block the robots from seeing other fields, goals, or balls. 
+Barriers will not necessarily be constructed between adjacent fields to block the robots from seeing other fields, goals, or balls.
 However, barriers will be constructed to block sight between any fields that are not located at least three meters apart.
 Hence, for each side of a field that is adjacent to another field, either barriers will separate the fields or at least \qty{3}{\metre} will be between the carpet of adjacent fields.
 
@@ -267,7 +267,7 @@ The balls for each division are defined in \Cref{tab:balls}. Where multiple size
 
 \sublaw{Replacement of a defective ball}
 
-If the ball bursts or becomes defective during the course of a match: the match is stopped. 
+If the ball bursts or becomes defective during the course of a match: the match is stopped.
 It is restarted according to the drop ball rule (\cf~\Cref{sec:dropped_ball}).
 
 If the ball bursts or becomes defective whilst not in play at a kick-off, goal kick, corner kick, free kick, penalty kick or throw-in: the match is restarted accordingly.

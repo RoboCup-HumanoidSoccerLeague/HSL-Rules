@@ -187,7 +187,7 @@ def draw_inner_center_circle(context, sign):
     else:
         mark_angle_offset = math.asin(line_width_2 / penalty_mark_size_2)
         context.move_to(sign * line_width_2, line_width_2 / math.tan(mark_angle_offset))
-     
+
     angle_offset = math.asin(line_width_2 / (center_circle_radius - line_width_2))
     context.line_to(sign * line_width_2, line_width_2 / math.tan(angle_offset))
     if sign > 0:

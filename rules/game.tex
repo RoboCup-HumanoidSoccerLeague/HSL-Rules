@@ -10,21 +10,21 @@
 \sublaw{Robot States}
 \label{sec:robot_states}
 
-Throughout a match, robots transition through several defined states controlled by the GameController. 
+Throughout a match, robots transition through several defined states controlled by the GameController.
 Robots must respond appropriately to each state transition.
 \Cref{fig:game_states} illustrates the game states and transition between them.
 
 \begin{figure}[t]
-	\centering
-	\includegraphics[width=1.0\linewidth]{figs/game_states/game_states.pdf}
-	\caption{%
-	Diagram of the game states.
-	Dashed lines denote technical state \texttt{safe}. Dashed transitions are activated through dedicated buttons or switches on the robot.
-	Solid lines denote game states. Transitions between game states are activated by the GameController.
-	The transition from \texttt{set} to \texttt{playing} (denoted by a double line) is additionally activated by a whistle.
-	Final state \texttt{finished} is denoted by a double circle.
-	}
-	\label{fig:game_states}
+  \centering
+  \includegraphics[width=1.0\linewidth]{figs/game_states/game_states.pdf}
+  \caption{%
+  Diagram of the game states.
+  Dashed lines denote technical state \texttt{safe}. Dashed transitions are activated through dedicated buttons or switches on the robot.
+  Solid lines denote game states. Transitions between game states are activated by the GameController.
+  The transition from \texttt{set} to \texttt{playing} (denoted by a double line) is additionally activated by a whistle.
+  Final state \texttt{finished} is denoted by a double circle.
+  }
+  \label{fig:game_states}
 \end{figure}
 
 \paragraph{Initial}
@@ -110,7 +110,7 @@ The following transitions are signaled by a whistle:
 \end{enumerate}
 
 %The head referee signals the beginning of each half with a single whistle blow.
-%The head referee signals the end of the first half with two short whistle blows, and the end of the second half with two short plus one long whistle blow. 
+%The head referee signals the end of the first half with two short whistle blows, and the end of the second half with two short plus one long whistle blow.
 
 \sublaw{Ready and Set States}
 \label{sec:ready_set_clock}
@@ -194,7 +194,7 @@ This extension should last a few seconds at most.
 
 If the time for a period would end while a penalty kick is taking place, the period is extended instead until the penalty kick is completed (\cf~\cref{sec:penalty_kick}). Note that this rule applies to any game state as long as the penalty kick substate is active, including the Ready and Set preceding the actual kick.
 
-% Following subsection was edited by Prof. Azer Babaev 
+% Following subsection was edited by Prof. Azer Babaev
 \law{8}{The Start and Restart of Play}
 \label{sec:start_restart_play}
 
@@ -231,14 +231,14 @@ For every kick-off, during the \textbf{set} state, the ball is positioned on the
 Robots that do not follow these rules are penalized for illegal position. Then, the head referee gives the signal to start play with a whistle. At this point, the following rules apply:
 \begin{itemize}
     \item the positioning rules above still apply until the ball is in play,
-    
+
     \item if a kicking player was designated during the \textbf{set} state, that player \textit{must} take the kick-off. If a different player kicks the ball before the ball is in play, this is an offense and the kick-off is retaken,
 
     \item the ball is in play when it is kicked and clearly moves, or \qty{\KickOffBallFreeTime}{\second} after the referee has given the signal, whichever happens first. In either case, the head referee or the GameController operator will verbally announce this by the call ``Ball Free'',
 
     \item a goal may \textbf{not} be scored directly against the opponents from the kick-off,
 
-    \item if the team taking the kick-off has three or more robots on the field then two different robots need to touch the ball before scoring a goal. If a team taking the kick-off has only two or less robots on the field, the robot taking the kick-off has to touch the ball at least one time outside the center circle before scoring a goal. 
+    \item if the team taking the kick-off has three or more robots on the field then two different robots need to touch the ball before scoring a goal. If a team taking the kick-off has only two or less robots on the field, the robot taking the kick-off has to touch the ball at least one time outside the center circle before scoring a goal.
 \end{itemize}
 
 In order to encourage teams to recognize the signal to start play, the GameController application will delay the \textbf{playing} signal, as specified in \Cref{sec:state_set}. The delay applies regardless of when or how the ball becomes in play.
@@ -258,7 +258,7 @@ In order to encourage teams to recognize the signal to start play, the GameContr
 \paragraph{Definition}
 
 A \emph{dropped ball} is a method of restarting play when the referee stops the game while the ball is in play, and no team is entitled to a kick-off, free kick, or any other specific restart under these Laws.
-%stop temporarily for any reason not mentioned elsewhere in the Laws of the Game. 
+%stop temporarily for any reason not mentioned elsewhere in the Laws of the Game.
 
 Typical situations include, but are not limited to:
 \begin{enumerate}
@@ -270,23 +270,23 @@ Typical situations include, but are not limited to:
 \paragraph{Procedure}
 
 \begin{enumerate}
-    \item \textbf{Announcement and Preparation:} 
-    	The head referee announces ``Dropped Ball''. 
-    	The game state switches to \texttt{ready}.
-    	No team is designated to take kick-off.
+    \item \textbf{Announcement and Preparation:}
+      The head referee announces ``Dropped Ball''.
+      The game state switches to \texttt{ready}.
+      No team is designated to take kick-off.
 
-	\item \textbf{Ready:}
-    	Robots assume their positions inside their own half.
-    	
+    \item \textbf{Ready:}
+      Robots assume their positions inside their own half.
+
     \item \textbf{Set:}
-    	The robots must stop moving.
-    	No robot of either team is allowed inside the center circle.
-		The referee places the ball on the center mark.
+      The robots must stop moving.
+      No robot of either team is allowed inside the center circle.
+      The referee places the ball on the center mark.
 
-    \item \textbf{Playing:} 
-    	The referee signals the start and the game state switches to \texttt{playing} (see \Cref{sec:signals}). 
-    	The ball is immediately in play.
-		A goal may be scored directly from a dropped ball.
+    \item \textbf{Playing:}
+      The referee signals the start and the game state switches to \texttt{playing} (see \Cref{sec:signals}).
+      The ball is immediately in play.
+      A goal may be scored directly from a dropped ball.
 \end{enumerate}
 
 \paragraph{Offenses and Sanctions}
@@ -298,7 +298,7 @@ Typical situations include, but are not limited to:
 
 \paragraph{Notes}
 
-A dropped ball follows the standard kick-off procedure \Cref{sec:kick_off} (including \texttt{ready} and \texttt{set}), with the following exceptions: 
+A dropped ball follows the standard kick-off procedure \Cref{sec:kick_off} (including \texttt{ready} and \texttt{set}), with the following exceptions:
 (1) no team has kick-off rights;
 (2) no robot is allowed inside the center circle before the \texttt{playing} state;
 (3) the ball is immediately in play;
@@ -348,18 +348,18 @@ The definition of the ball in/out of play refers to the definition of \textit{in
 \sublaw{Ball Out of Play}
 The ball is out of play when:
 \begin{itemize}
-	\item the ball is outside the field of play (i.e. not even touching/overlapping the boundary lines)
-	\item the ball is inside the goal
-	\item the ball is being handled by a referee during play (such as the referee replacing the ball under Section \ref{sec:referees} (Judgment)) 
-	\item play has been stopped by the referee
+  \item the ball is outside the field of play (i.e. not even touching/overlapping the boundary lines)
+  \item the ball is inside the goal
+  \item the ball is being handled by a referee during play (such as the referee replacing the ball under Section \ref{sec:referees} (Judgment))
+  \item play has been stopped by the referee
 \end{itemize}
 
 \sublaw{Ball In Play}
 The ball is in play at all other times, including (but not limited to) when:
 \begin{itemize}
-	\item the ball rebounds off the head referee or an assistant referee, the goalpost, or the crossbar, and remains inside the field of play (i.e., within the region bounded by the touchlines and goal lines)
-	\item the ball rebounds off a robot player, including a robot located beside the field but outside the field of play, provided that the ball has not left the field of play during the rebound
-	\item the ball rebounds off a robot handler who has been permitted by the head referee to enter the field of play, provided that the head referee determines that the contact was not intentionally caused by the robot handler
+  \item the ball rebounds off the head referee or an assistant referee, the goalpost, or the crossbar, and remains inside the field of play (i.e., within the region bounded by the touchlines and goal lines)
+  \item the ball rebounds off a robot player, including a robot located beside the field but outside the field of play, provided that the ball has not left the field of play during the rebound
+  \item the ball rebounds off a robot handler who has been permitted by the head referee to enter the field of play, provided that the head referee determines that the contact was not intentionally caused by the robot handler
 \end{itemize}
 
 \law{10}{The Method of Scoring}
@@ -367,8 +367,8 @@ The ball is in play at all other times, including (but not limited to) when:
 
 \sublaw{Goal Scored}
 \label{sec:goal_scored}
- 
-A goal is scored when the entire ball passes over the goal line, between the goalposts and under the crossbar as defined in Section \ref{sec:inside_outside} (Definition of Inside and Outside),    
+
+A goal is scored when the entire ball passes over the goal line, between the goalposts and under the crossbar as defined in Section \ref{sec:inside_outside} (Definition of Inside and Outside),
 provided that no infringement of the Laws of the Game has been committed previously by the team scoring the goal.
 
 The restart of the play will be a kick-off for the opponents team.
@@ -376,7 +376,7 @@ The restart of the play will be a kick-off for the opponents team.
 \sublaw{Winning Team}
 \label{sec:winning_team}
 
-The team scoring the greater number of goals during a match is the winner. 
+The team scoring the greater number of goals during a match is the winner.
 If both teams score an equal number of goals, or if no goals are scored, the match is drawn.
 
 \sublaw{Permitted Tiebreakers}
@@ -426,7 +426,7 @@ In-place penalties are considered to be over at the end of each half.
 
 Robots receiving a \textit{standard removal penalty} are removed from the field of play for a specified amount of time, after which they are returned to the field of play.
 
-When the head referee indicates an infraction has been committed that results in the standard removal penalty, the robot handler for that team will remove the robot immediately from the field of play. The robot should be removed in such a way as to minimize the movement of the other robots and the ball. If the ball is inadvertently moved when removing the robot, the ball should be replaced to the position it was in when the robot was removed. 
+When the head referee indicates an infraction has been committed that results in the standard removal penalty, the robot handler for that team will remove the robot immediately from the field of play. The robot should be removed in such a way as to minimize the movement of the other robots and the ball. If the ball is inadvertently moved when removing the robot, the ball should be replaced to the position it was in when the robot was removed.
 
 The GameController will send the appropriate penalty signal to the robot indicating the infraction committed. After a penalty is signaled to the robot, it is not allowed to move in any fashion except for standing up or sitting down.
 
@@ -458,10 +458,10 @@ Cautions and send-offs issued against robots are cleared at the end of the game.
 Offenses that can result in a caution or send-off include, but aren't limited to:
 
 \begin{itemize}
-	\item Damage to the field
-	\item Damage to other robots
-	\item Endangering any human
-	\item Repeated deliberate violations of the rules
+  \item Damage to the field
+  \item Damage to other robots
+  \item Endangering any human
+  \item Repeated deliberate violations of the rules
 \end{itemize}
 
 It is at the discretion of the head referee to decide whether a caution or send-off is warranted.
@@ -474,24 +474,24 @@ Teams are ultimately responsible for their robots to play in a safe and sportsma
 The referee can issue warnings, yellow and red cards against humans or teams at their discretion. Cards can be issued for offenses such as:
 
 \begin{itemize}
-	\item Offensive, violent or abusive behavior
-	\item Repeatedly ignoring referee instructions
-	\item Repeatedly entering the field without permission
-	\item Breaking the game rules or exploiting loopholes to gain an unfair advantage
-	\item Repeated, willing dangerous behavior by the team's robots (see above)
+  \item Offensive, violent or abusive behavior
+  \item Repeatedly ignoring referee instructions
+  \item Repeatedly entering the field without permission
+  \item Breaking the game rules or exploiting loopholes to gain an unfair advantage
+  \item Repeated, willing dangerous behavior by the team's robots (see above)
 \end{itemize}
 
-Cards that are issued against humans or teams must be reported to the Organizing Committee immediately after the game. Cards against humans or teams persist between games. A human who receives a red card will be prohibited from entering the field or team area during games for the remainder of the competition. A team that commits serious or repeated violations may be disqualified from the competition. 
+Cards that are issued against humans or teams must be reported to the Organizing Committee immediately after the game. Cards against humans or teams persist between games. A human who receives a red card will be prohibited from entering the field or team area during games for the remainder of the competition. A team that commits serious or repeated violations may be disqualified from the competition.
 
 \sublaw{Gameplay Infractions}
 \label{sec:offenses}
-This section describes infractions commonly encountered during regular gameplay. 
+This section describes infractions commonly encountered during regular gameplay.
 
 \paragraph{Illegal Positioning}
 \label{sec:illegal_positioning}
 A robot is considered to be illegally positioned if, during the \texttt{set} state, it is located outside the field of play, or violates the positioning rules for the current phase of play (see Section \ref{sec:kick_off} for kick-off and \ref{sec:penalty_kick} for penalty kicks). A robot is also considered to be illegally positioned if it encroaches into the avoidance areas during a free kick (\cf~\ref{sec:free_kick_execution}) or penalty kick (\cf~\ref{sec:penalty_kick}). The referee should not measure exact distances for  avoidance areas and shall only penalize robots that are clearly violating this rule. A robot making a reasonable effort to return to the field of play following a standard penalty shall not be penalized for illegal position.
 
-Illegally positioned robots are subject to the standard removal penalty (\cf~\cref{sec:removal_penalty}). The head referee will call ``Illegal Position \textless robot color\textgreater \textless robot number\textgreater''. Referees may use ``Illegal Defender'' interchangeably to help with clarity. 
+Illegally positioned robots are subject to the standard removal penalty (\cf~\cref{sec:removal_penalty}). The head referee will call ``Illegal Position \textless robot color\textgreater \textless robot number\textgreater''. Referees may use ``Illegal Defender'' interchangeably to help with clarity.
 For simplicity, Illegal Positioning penalties do not count towards the incremental penalty count.
 
 During the \texttt{set} and \texttt{playing} states, at most \textit{three} players can be within their own goal area at the same time. A robot is within the goal area if any part of its body is touching the ground inside the goal area or touching one of its lines. An ``Illegal Position'' penalty is applied when any additional players enter the area in \texttt{playing}, or to the excessive players closest to the border of the goal area in \texttt{set}. Note that if a player is pushed into the goal area by an opponent, this robot will not be subject to removal, unless it fails to exit the area within \qty{5}{\second} (or \qty{5}{\second} after getting up if the pushing led to falling).
@@ -515,13 +515,13 @@ When Local Game Stuck is called (\cf~\cref{sec:local_game_stuck}), the nearest r
 
 \paragraph{Incapable Robot}
 \label{sec:incapable_robot}
-A robot is considered incapable, if it has ceased activity for \qty{\InactiveRobotTime}{\second} or has been turned off. 
+A robot is considered incapable, if it has ceased activity for \qty{\InactiveRobotTime}{\second} or has been turned off.
 
 For the purpose of this rule, a robot is considered active, if it performs at least one of the following actions:
 
 \begin{enumerate}
-	\item Walking in any direction or turning
-	\item Searching for the ball or tracking the ball
+  \item Walking in any direction or turning
+  \item Searching for the ball or tracking the ball
 \end{enumerate}
 
 A robot that has fallen is considered incapable, if it does not attempt to get up within \qty{\FallenRobotGetUpTime}{\second} or fails to get up within \FallenRobotGetUpAttempts{} attempts, or \FallenRobotGetUpAttemptsDisturbed{} when externally disturbed during initial attempts.
@@ -545,7 +545,7 @@ The referee may deny a request for pick-up. A pick-up is not granted for reasons
 Requests for pick-up do not count towards the incremental penalty count.
 
 \paragraph{Ball Holding}
-The goalkeeper is allowed to hold the ball for up to \qty{\BallHoldingTimeGoalkeeper}{\second} as long as it has at least one foot inside its own penalty area. In all other cases, robots are allowed to hold the ball for up to \qty{\BallHoldingTime}{\second}. Holding the ball for longer than this is not allowed. A robot is holding the ball, if the convex hull of the robot is covering more than half of the ball. It does not matter whether the offending robot is actually touching the ball. Repeatedly releasing and holding the ball in quick succession is treated as one continuous hold, even if individual holds are shorter than the limit. In general, robots should release the ball for approximately as long as they were holding it to reset the clock. 
+The goalkeeper is allowed to hold the ball for up to \qty{\BallHoldingTimeGoalkeeper}{\second} as long as it has at least one foot inside its own penalty area. In all other cases, robots are allowed to hold the ball for up to \qty{\BallHoldingTime}{\second}. Holding the ball for longer than this is not allowed. A robot is holding the ball, if the convex hull of the robot is covering more than half of the ball. It does not matter whether the offending robot is actually touching the ball. Repeatedly releasing and holding the ball in quick succession is treated as one continuous hold, even if individual holds are shorter than the limit. In general, robots should release the ball for approximately as long as they were holding it to reset the clock.
 
 Ball holding may not be called when a robot falls on a ball. The robot will either get up and hence free the ball, or the robot should be removed under the Fallen Robot rule. Further, ball holding may not be called when the ball becomes stuck between a robot's legs. In such a situation, the head referee should call ``Clear Ball'' and a robot handler or assistant referee should remove the ball and place it approximately where it was before it became stuck.
 
@@ -560,8 +560,8 @@ A robot that leaves the carpeted playing area will be subject to the standard re
 
 Additionally, a robot will also be subject to the standard removal penalty when:
 \begin{itemize}
-	\item The robot walks into the goalposts or goal net for more than \qty{5}{\second}, including robots that are stuck on the goalposts and unable to free themselves.
-	\item The robot's fingers or other appendages become entangled in the net (without any time constraint).
+  \item The robot walks into the goalposts or goal net for more than \qty{5}{\second}, including robots that are stuck on the goalposts and unable to free themselves.
+  \item The robot's fingers or other appendages become entangled in the net (without any time constraint).
 \end{itemize}
 
 \paragraph{Playing with Arms or Hands}
@@ -569,7 +569,7 @@ Additionally, a robot will also be subject to the standard removal penalty when:
 
 Playing with arms/hands occurs when a field player or a goalkeeper outside its own penalty area moves its arms/hands to touch the ball (except during a fall or get-up). The goalkeeper is allowed to touch the ball with its arms/hands while it is within its own penalty area.
 
-A robot playing with arms/hands will be subject to the standard removal penalty. The ball will be replaced at the point where it contacted the arms/hands of the offending robot. If an own goal is scored as a result of playing with arms/hands, the goal should count and the player should not be penalized. 
+A robot playing with arms/hands will be subject to the standard removal penalty. The ball will be replaced at the point where it contacted the arms/hands of the offending robot. If an own goal is scored as a result of playing with arms/hands, the goal should count and the player should not be penalized.
 
 Accidental playing with arms/hands when a robot falls or executes a get-up routine will not be penalized. If the ball goes out of play in this case, normal kick-in rules will apply (\cf~\cref{sec:kick_in}). However, goals (except for own goals) resulting from a ball contact with the arms/hands during a fall or get-up do not count and result in a Goal Kick (\cf~\cref{sec:goal_kick}) as if the ball went over the goal line next to the goal.
 
@@ -604,14 +604,14 @@ If entangled robots fail to untangle themselves, the referee may ask designated 
 During a match, robots shall not jam the communication and sensor systems of the opponents:
 
 \paragraph{Wireless Communication}
-If a team violates the general regulations defined in \Cref{sec:communication}, penalties will apply. 
+If a team violates the general regulations defined in \Cref{sec:communication}, penalties will apply.
 First violation will result in a warning.
-Repeated violation might result in disqualification from the tournament (including all technical challenges and side competitions). 
-	
+Repeated violation might result in disqualification from the tournament (including all technical challenges and side competitions).
+
 \paragraph{Wireless Robot-To-Robot Communication} Any team that exceeds the limits for wireless robot-to-robot communication defined in \Cref{sec:robot-to-robot}, as tracked by the GameController, will have all goals automatically nullified for the game.
-	
+
 \paragraph{Acoustic interference} Both teams and the audience shall avoid intentionally confusing the robots by producing sounds similar to the game whistle or to sounds used by the robots to communicate with each other.
-	
+
 \paragraph{Visual perception} The use of flashlights or other bright light sources is not allowed during games. However, flash photography from the audience is allowable as long as the head referee believes the purpose is not to jam any of the robots.
 
 \law{13}{Free Kicks}
@@ -698,7 +698,7 @@ The ball must be stationary as play resumes, and is in play when it is kicked an
 \paragraph{Avoidance Region and Distance Requirements}
 During a free kick, only the attacking team may approach within the avoidance region of the ball. For all free kicks, the avoidance region is the center circle radius for the respective field size (see Table~\ref{tab:field_dim}). This means the same exclusion zone as during kick-off applies to all free kicks, an opponent robot must remain outside this radius from the ball until it is in play.
 
-Until the ball is in play, all opponents must remain outside of this avoidance region, unless they are on their own goal line between the goalposts, and outside the penalty area for free kicks inside the opponents' penalty area. Any players that find themselves in violation of these restrictions as the free kick is awarded must immediately make an effort to move away from the ball to outside the avoidance region until the violation is corrected. 
+Until the ball is in play, all opponents must remain outside of this avoidance region, unless they are on their own goal line between the goalposts, and outside the penalty area for free kicks inside the opponents' penalty area. Any players that find themselves in violation of these restrictions as the free kick is awarded must immediately make an effort to move away from the ball to outside the avoidance region until the violation is corrected.
 
 Defensive robots that violate this rule are penalized with ``Illegal Positioning'' (\cf~\cref{sec:illegal_positioning}), which results in a standard removal penalty (\cf~\cref{sec:removal_penalty}).
 Additional penalties against any further robots during the free kick, including pushing, do not result in an additional free kick but still incur the appropriate removal penalty.
