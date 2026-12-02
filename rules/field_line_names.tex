@@ -1,0 +1,31 @@
+% Names of the field markings and areas, following the IFAB Laws of the Game.
+\ConfigureMediumField
+\DrawConfiguredField{%
+  \begin{scope}[
+    every node/.style={text=black, font=\small, align=center, inner sep=2pt},
+    leader/.style={->, black, thick, shorten >=1.5pt}
+  ]
+    % boundary lines (labeled in the border strip); vertical labels read bottom to top
+    \node[above] at ($(fieldTL)!0.25!(fieldTR)$) {Touchline};
+    \node[below] at ($(fieldBL)!0.25!(fieldBR)$) {Touchline};
+    \node[rotate=90, above] at ($(fieldBL)!0.82!(fieldTL)$) {Goal Line};
+    \node[rotate=90, below] at ($(fieldBR)!0.82!(fieldTR)$) {Goal Line};
+    \node[rotate=90, below] at (0,3) {Halfway Line};
+
+    % goal, areas, and penalty mark
+    \node[rotate=90] at ($(goalL) + (-\goalDepth/2,0)$) {Goal};
+    \node[rotate=90] at ($(goalL) + (\goalAreaLength/2,0)$) {Goal Area};
+    \node at ($(goalL) + (\penaltyAreaLength/2,\goalAreaWidth/4 + \penaltyAreaWidth/4)$) {Penalty Area};
+    \node[below=2pt] at (penaltyMarkL) {Penalty\\Mark};
+
+    % center
+    \node (circleName) at (2.7,-2) {Center Circle};
+    \draw[leader] (circleName) -- (-45:\centerCircleDiameter/2);
+    \node (markName) at (-2.7,-2) {Center Mark};
+    \draw[leader] (markName) -- (center);
+
+    % corner (arrow ends on the arc itself)
+    \node (cornerName) at ($(fieldTR) + (-1.8,-0.9)$) {Corner Arc};
+    \draw[leader] (cornerName) -- ($(fieldTR) + (-135:\cornerArcRadius)$);
+  \end{scope}
+}
