@@ -44,7 +44,7 @@ The \texttt{set} state indicates that robots must be stationary in their positio
 
 No locomotion is permitted during this state, except for the minimum necessary to get up if the robot has fallen. Movement of the robot's head is also allowed. Any robot that moves its legs or locomotes during the \texttt{set} state will be penalized for Forbidden Motion (\cf~\cref{sec:motion_in_set}).
 
-The head referee signals the transition from \texttt{set} to \texttt{playing} by blowing the whistle. For kick-off and drop ball situations, the GameController sends the \texttt{playing} signal with a delay of \qty{\ReadyDelayTime}{\second} after the whistle, to encourage teams to implement whistle detection.
+The head referee signals the transition from \texttt{set} to \texttt{playing} by blowing the whistle. For kick-off and drop ball situations, the GameController sends the \texttt{playing} signal with a delay of \qty{\PlayingDelayTime}{\second} after the whistle, to encourage teams to implement whistle detection.
 
 \paragraph{Playing}
 \label{sec:state_playing}
