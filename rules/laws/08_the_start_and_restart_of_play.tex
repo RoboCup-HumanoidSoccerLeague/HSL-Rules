@@ -1,0 +1,147 @@
+% !TeX root = ../../Rules.tex
+% !TeX spellcheck = en_US
+% Following subsection was edited by Prof. Azer Babaev
+\law{8}{The Start and Restart of Play}
+\label{sec:start_restart_play}
+
+A kick-off starts both halves of a match, both halves of extra time and restarts play after a goal has been scored. Free kicks (direct or indirect), penalty kicks,
+throw-ins, a goal kicks and corner kicks are other restarts (see Laws 13–17).
+A dropped ball is the restart when the referee stops play and the Law does not
+require one of the above restarts.
+
+If an offense occurs when the ball is not in play, this does not change how
+play is restarted.
+
+\sublaw{Kick-off}
+\label{sec:kick_off}
+
+\paragraph{Procedure}
+
+The team taking a kick-off is determined as follows:
+\begin{itemize}
+    \item The initial kick-off of the first half is taken by the team who got this benefit during the pre-game meeting (\cf \ref{sec:pre_game_meeting}).
+    \item The initial kick-off of the second half is taken by the team who did not take the initial kick-off of the first half.
+    \item After a team scores a goal, a kick-off has to be taken by their opponents.
+    \item Other situations, such as timeouts, have their own rules for determining the kick-off team.
+\end{itemize}
+
+For every kick-off, during the \textbf{set} state, the ball is positioned on the center mark and is stationary. The players must follow these positioning rules:
+\begin{itemize}
+    \item all players of the team \textit{not} taking the kick-off must be in their own half of the field of play and outside of the center circle,
+
+    \item all players of the team taking the kick-off must be in their own half of the field or inside the center circle,
+
+    \item at most one player of the kicking team may be outside its own half (it must still be inside the center circle). That player is designated as the kicking player for this kick-off.
+\end{itemize}
+
+Robots that do not follow these rules are penalized for illegal position. Then, the head referee gives the signal to start play with a whistle. At this point, the following rules apply:
+\begin{itemize}
+    \item the positioning rules above still apply until the ball is in play,
+
+    \item if a kicking player was designated during the \textbf{set} state, that player \textit{must} take the kick-off. If a different player kicks the ball before the ball is in play, this is an offense and the kick-off is retaken,
+
+    \item the ball is in play when it is kicked and clearly moves, or \qty{\KickOffBallFreeTime}{\second} after the referee has given the signal, whichever happens first. In either case, the head referee or the GameController operator will verbally announce this by the call ``Ball Free'',
+
+    \item a goal may \textbf{not} be scored directly against the opponents from the kick-off,
+
+    \item if the team taking the kick-off has three or more robots on the field then two different robots need to touch the ball before scoring a goal. If a team taking the kick-off has only two or less robots on the field, the robot taking the kick-off has to touch the ball at least one time outside the center circle before scoring a goal.
+\end{itemize}
+
+In order to encourage teams to recognize the signal to start play, the GameController application will delay the \textbf{playing} signal, as specified in \Cref{sec:state_set}. The delay applies regardless of when or how the ball becomes in play.
+
+\paragraph{Offenses and Sanctions}
+
+\begin{enumerate}
+    \item The regulations defined in the section \Cref{sec:fouls_misconduct} apply (this includes in particular \Cref{sec:motion_in_set} and \Cref{sec:illegal_positioning}).
+    \item In the event of any offense that directly affects the kick-off (e.g. unduly interfering with the ball's trajectory or with the kicker) during the kick-off procedure, the kick-off is retaken.
+\end{enumerate}
+
+
+
+\sublaw{Dropped Ball}
+\label{sec:dropped_ball}
+
+\paragraph{Definition}
+
+A \emph{dropped ball} is a method of restarting play when the referee stops the game while the ball is in play, and no team is entitled to a kick-off, free kick, or any other specific restart under these Laws.
+%stop temporarily for any reason not mentioned elsewhere in the Laws of the Game.
+
+Typical situations include, but are not limited to:
+\begin{enumerate}
+    \item referee or system error,
+    \item a pause in game during the \texttt{playing} state that has been acknowledged by the head referee,
+    \item a global game stuck (\cf~\cref{sec:global_game_stuck}).
+\end{enumerate}
+
+\paragraph{Procedure}
+
+\begin{enumerate}
+    \item \textbf{Announcement and Preparation:}
+      The head referee announces ``Dropped Ball''.
+      The game state switches to \texttt{ready}.
+      No team is designated to take kick-off.
+
+    \item \textbf{Ready:}
+      Robots assume their positions inside their own half.
+
+    \item \textbf{Set:}
+      The robots must stop moving.
+      No robot of either team is allowed inside the center circle.
+      The referee places the ball on the center mark.
+
+    \item \textbf{Playing:}
+      The referee signals the start and the game state switches to \texttt{playing} (see \Cref{sec:signals}).
+      The ball is immediately in play.
+      A goal may be scored directly from a dropped ball.
+\end{enumerate}
+
+\paragraph{Offenses and Sanctions}
+
+\begin{enumerate}
+    \item The regulations defined in the section \Cref{sec:fouls_misconduct} apply (this includes in particular \Cref{sec:motion_in_set} and \Cref{sec:illegal_positioning}).
+    \item In the event of any offense that directly affects the dropped ball during the procedure, the dropped ball is retaken.
+\end{enumerate}
+
+\paragraph{Notes}
+
+A dropped ball follows the standard kick-off procedure \Cref{sec:kick_off} (including \texttt{ready} and \texttt{set}), with the following exceptions:
+(1) no team has kick-off rights;
+(2) no robot is allowed inside the center circle before the \texttt{playing} state;
+(3) the ball is immediately in play;
+(4) a goal may be scored directly from a dropped ball.
+
+
+%moved up from below
+\sublaw{Game Stuck}
+\label{sec:game_stuck}
+
+Game stuck situations occur when play has stalled and intervention is required to resume normal game flow.
+
+\paragraph{Local Game Stuck}
+\label{sec:local_game_stuck}
+
+Local game stuck is called when the ball has not moved significantly for \qty{\LocalGameStuckTime}{\second} while robots are in proximity to the ball. This typically occurs when robots are clustered around the ball but unable to make progress.
+
+When local game stuck is called:
+\begin{itemize}
+  \item The robot nearest to the ball is penalized and removed according to the standard removal penalty.
+  \item The ball remains in its current position.
+  \item Play continues immediately after the robot is removed.
+\end{itemize}
+
+The head referee calls ``Game Stuck \textless robot color\textgreater \textless robot number\textgreater''.
+
+Local game stuck penalties do not count towards the incremental penalty count.
+
+\paragraph{Global Game Stuck}
+\label{sec:global_game_stuck}
+
+Global game stuck is called when no robot has been within \qty{\GameStuckProximity}{\metre} of the ball for \qty{\GlobalGameStuckTime}{\second}. This typically occurs when all robots have lost track of the ball or are unable to approach it.
+
+When global game stuck is called:
+\begin{itemize}
+  \item Play is stopped.
+  \item The game is restarted with a drop ball (\cf~\cref{sec:dropped_ball}).
+\end{itemize}
+
+The head referee calls ``Global Game Stuck''.

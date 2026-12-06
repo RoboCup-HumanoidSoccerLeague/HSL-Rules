@@ -1,0 +1,194 @@
+% !TeX root = ../../Rules.tex
+% !TeX spellcheck = en_US
+\law{7}{The Course of the Game}
+\label{sec:duration_of_match}  % previous title for back-compatibility
+\label{sec:game_process}       % simple/fallback title
+\label{sec:course_of_game}     % new title
+% ^^^ multiple alias labels
+
+\sublaw{Robot States}
+\label{sec:robot_states}
+
+Throughout a match, robots transition through several defined states controlled by the GameController.
+Robots must respond appropriately to each state transition.
+\Cref{fig:game_states} illustrates the game states and transition between them.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=1.0\linewidth]{figs/game_states/game_states.pdf}
+  \caption{%
+  Diagram of the game states.
+  Dashed lines denote technical state \texttt{safe}. Dashed transitions are activated through dedicated buttons or switches on the robot.
+  Solid lines denote game states. Transitions between game states are activated by the GameController.
+  The transition from \texttt{set} to \texttt{playing} (denoted by a double line) is additionally activated by a whistle.
+  Final state \texttt{finished} is denoted by a double circle.
+  }
+  \label{fig:game_states}
+\end{figure}
+
+\paragraph{Initial}
+\label{sec:state_initial}
+
+The \texttt{initial} state is active before the game begins. Robots should be placed in their starting positions by robot handlers. Robots are permitted to move their heads and perform calibration routines but must not locomote (move their legs or walk).
+
+\paragraph{Ready}
+\label{sec:state_ready}
+
+The \texttt{ready} state begins when signaled by the GameController. During this state, robots may autonomously move to their designated positions for kick-off or other set plays. The \texttt{ready} state lasts \qty{\ReadyPhaseDuration}{\second}. Robots must reach legal positions before the \texttt{set} state begins.
+
+\paragraph{Set}
+\label{sec:state_set}
+
+The \texttt{set} state indicates that robots must be stationary in their positions. Robots that could not reach legal positions by the end of \texttt{ready} are penalized for Illegal Position during this state.
+
+No locomotion is permitted during this state, except for the minimum necessary to get up if the robot has fallen. Movement of the robot's head is also allowed. Any robot that moves its legs or locomotes during the \texttt{set} state will be penalized for Forbidden Motion (\cf~\cref{sec:motion_in_set}).
+
+The head referee signals the transition from \texttt{set} to \texttt{playing} by blowing the whistle. For kick-off and drop ball situations, the GameController sends the \texttt{playing} signal with a delay of \qty{\PlayingDelayTime}{\second} after the whistle, to encourage teams to implement whistle detection.
+
+\paragraph{Playing}
+\label{sec:state_playing}
+
+The \texttt{playing} state is the main game state where robots actively participate in the match. All normal game rules apply during this state.
+
+\paragraph{Penalized}
+\label{sec:state_penalized}
+
+A robot in the \texttt{penalized} state has been removed from play due to an infringement. The robot must remain stationary outside the field until its penalty time expires. After the penalty expires, the robot autonomously re-enters the field from the designated re-entry point (\cf~\cref{sec:removal_penalty}).
+
+\paragraph{Finished}
+\label{sec:state_finished}
+
+The \texttt{finished} state indicates the end of a game half or the match. Robots should cease all game-related activity.
+
+\paragraph{Brief stop}
+\label{sec:state_emergency_stop}
+
+The referee may call a brief stop of play at any time. Common reasons for a brief stop are: a human needing to enter the field or approach the robot players (e.g. positioning the ball for a free kick, removing a penalized robot, ...) or emergency situations (e.g. a robot threatening to cause damage).
+
+When a brief stop is called, all robots must safely come to a stop as quickly as possible, and then remain still and cease all motion, behaving as if in the \texttt{set} state. No locomotion is permitted, not even for getting up. Robots must respond to this signal immediately. Moving during a brief stop results in a Motion in Stop penalty (see \cref{sec:motion_in_stop}), and possibly in a caution or send-off during an emergency situation.
+
+The head referee signals a brief stop by calling ``Stop Play'' loudly and clearly. The GameController will also send the stop signal.
+
+The game clock continues to run during a brief stop, while secondary timers and penalty timers are paused. If a team was in the process of taking a kick-off or a free kick, that information is retained when the game resumes.
+
+During a brief stop, robots remain in place and must not be moved, except for untangling or enforcing the rules. If an exceptional situation requires the robots to be removed from the field, a different call must be made, such as a referee timeout.
+
+Play resumes when the head referee determines that the event that caused the stop is resolved. The procedure for resuming the game from a brief stop is as follows:
+\begin{itemize}
+  \item The ball is placed where it was at the time of the stop (if it was in play)
+  \item All humans leave the field
+  \item The head referee signals play to continue
+  \item The game resumes in the same state as it was when it was stopped.
+\end{itemize}
+
+\sublaw{Periods of Play}
+
+The match consists of three parts: the first play period (first half), a half-time break, and a second play period (second half).
+
+Each game period has a duration of 10 minutes, starting from the beginning of the Playing state of the initial whistle.
+
+For the second half, the teams change sides of the field, thus attacking the goal they used to defend in the first half.
+
+\sublaw{Half-Time Break}
+\label{sec:half-time}
+
+The half-time break must be at least 10 minutes, unless otherwise agreed by the teams. When multiple games are played on adjacent fields, the half-time break can extend to allow the referees to move between fields, and any other time taken for such logistical considerations.
+
+During the half-time break both teams may perform any modifications on the hardware or software of the robots, change robots, or do anything else that can be done within the time allotted.
+
+\sublaw{Signals}
+\label{sec:signals}
+
+The head referee uses a \emph{whistle} to signal certain changes in the game state (\cf~\Cref{sec:robot_states}).
+The head referee should make all whistle sounds from the T-junction of the halfway line.
+The following transitions are signaled by a whistle:
+\begin{enumerate}
+\item \texttt{set} to \texttt{playing} -- one short whistle blows;
+\item \texttt{finished} at the end of the first half -- two short whistle blows;
+\item \texttt{finished} at the end of the second half -- two short plus one long whistle blow;
+\end{enumerate}
+
+%The head referee signals the beginning of each half with a single whistle blow.
+%The head referee signals the end of the first half with two short whistle blows, and the end of the second half with two short plus one long whistle blow.
+
+\sublaw{Ready and Set States}
+\label{sec:ready_set_clock}
+
+In both knock-out and round-robin games, the game clock is not stopped during the Ready and Set states other than the initial kick-off of a period.
+
+\sublaw{Allowance For Time Lost}
+\label{sec:allowance_time_lost}
+
+Allowance is made in either period for all time lost through:
+
+\begin{itemize}
+\item substitutions
+\item assessment of injury to players
+\item removal of injured players from the field of play for treatment
+\item wasting time
+\item external circumstances (e.g., network issues)
+\item any other cause
+\end{itemize}
+
+The allowance for time lost is at the discretion of the head referee. It is announced during the final minute of each half, and it is always expressed in whole minutes. The GameController operator executes this addition of time using the GameController interface.
+
+In exceptional circumstances, the head referee may decide to add time to the clock immediately after an incident rather than waiting until the final minute of a half.
+
+\sublaw{Timeout}
+\label{sec:timeout}
+
+\paragraph{Team Timeout}
+\label{sec:team_timeout}
+
+Each team can call a \textbf{maximum of 1 timeout per game} with a total time of no more than \textbf{\TeamTimeoutDuration{} minutes}. During this time, both teams may change robots, change programs, or anything else that can be done within the time allotted.
+
+A team may only call their timeout at one of these times:
+
+\begin{itemize}
+  \item Before a period of play begins (including a half of extra time)
+  \item During the \texttt{ready} and \texttt{set} states pertaining to a stoppage of play that is restarted with a kick-off or a dropped ball (\cf~\cref{sec:kick_off}, \cref{sec:dropped_ball}), for example after a goal or a Global Game Stuck event (\cf~\cref{sec:game_stuck})
+  \item Before a penalty shootout (\cf~\cref{sec:penalty_shoot_out})
+\end{itemize}
+
+The timeout ends when the team that called the timeout says they are finished, at which time they must be ready to play. The other team must be ready to play at the time the timeout runs out, or \textbf{\TeamTimeoutReadyTime{} minutes} after a prematurely called end of the timeout, whichever is earlier. If the other team is not ready to play in time, it must call a timeout of its own.
+
+The clock stops during timeouts and is reset to the time when the current stoppage of play began.
+
+After the completion of the timeout, the game resumes with a kick-off for the team which did not call the timeout.
+
+If a team is not ready to play at the assigned time, it must use its timeout. After the timeout has expired, or if the team does not use it, the referee shall start the game with only the ready team on the field, if the other team is still not prepared.
+The unready team may return its robots to the field by having a robot handler place them on the standard re-entry point (see \cref{sec:removal_penalty}) and informing the GameController operator. The robots will join the game immediately. The team may return all its robots to the field at the same time, or return different robots (or groups of robots) at different times.
+
+If both teams are not ready, the same procedure applies.
+
+\paragraph{Referee Timeout}
+\label{sec:referee_timeout}
+
+The head referee may call a timeout at any time if deemed necessary. A referee timeout should only be called in exceptional circumstances—one example might be when the wireless network is down or no robot responds to the GameController.
+
+Referees may call multiple timeouts during a game if needed. Teams may do anything during these timeouts, but they must be ready to play \textbf{\TeamTimeoutReadyTime{} minutes} after the referee ends a timeout. The referee should end the timeout once the circumstance for which the timeout was called has been resolved. In cases where the circumstance is not resolved within 10 minutes, the Technical Committee should be consulted regarding when or if play should continue.
+
+If a team was going to have kick-off at the time the referee timeout was called (e.g., during most stoppages of play), that team shall kick-off when the game resumes. Otherwise, the drop ball rule (\cf~\Cref{sec:dropped_ball}) applies instead.
+
+
+\sublaw{Mercy Rule}
+\label{sec:mercy_rule}
+
+A game will conclude once the game score shows a goal difference of 10. Ending the game is mandatory once a goal difference of 10 is reached.
+
+
+\sublaw{Ball Stop Rule}
+\label{sec:ball_stop_rule}
+
+If the time for a period would end while the ball is still in motion, the period is extended instead until any of the following events happens:
+\begin{itemize}
+  \item The ball comes to a complete stop, or
+  \item The ball leaves the field of play. If this causes a valid goal to be scored, the goal is counted.
+\end{itemize}
+
+This extension should last a few seconds at most.
+
+\sublaw{Penalty Kick Extension Rule}
+\label{sec:penalty_kick_extension}
+
+If the time for a period would end while a penalty kick is taking place, the period is extended instead until the penalty kick is completed (\cf~\cref{sec:penalty_kick}). Note that this rule applies to any game state as long as the penalty kick substate is active, including the Ready and Set preceding the actual kick.

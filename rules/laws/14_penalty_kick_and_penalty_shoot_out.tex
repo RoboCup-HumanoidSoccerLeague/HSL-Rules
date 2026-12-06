@@ -1,0 +1,105 @@
+% !TeX root = ../../Rules.tex
+% !TeX spellcheck = en_US
+\law{14}{Penalty Kick and Penalty Shoot-Out}
+\label{sec:penalty_kick}
+
+\sublaw{Penalty Kick}
+
+A penalty kick is awarded against a team that commits an offense for which a \textbf{direct free kick} (\cf~\cref{sec:direct_free_kick}) is awarded, inside its own penalty area and while the ball is in play. A goal may be scored directly from a penalty kick.
+
+\paragraph{Procedure}
+
+During normal play, if a penalty kick is awarded, the head referee calls ``Penalty Kick \textless color\textgreater'' for the team that will be performing the kick\footnote{This is a change from previous Standard Platform League (SPL) rules.}. The GameController immediately transitions to the \texttt{ready} state, with a specific field in the message informing the robots that a penalty kick is about to take place.
+
+During the \texttt{ready} state, the robots have \qty{30}{\second} to reach valid positions for the penalty kick, according to the following rules:
+
+\begin{itemize}
+  \item The defending goalkeeper must have both its feet on the goal line.
+  \item At most one robot of the kicking team may be inside the defending team's penalty area. It may not block the penalty mark during the \texttt{set} state.
+  \item All other robots must be outside the penalty area and at least one center circle radius (see Table~\ref{tab:field_dim}) from the penalty mark.
+  \item If multiple robots of the kicking team violate these rules, the only robot to not be penalized shall be the one that is closest to the penalty mark without blocking it.
+  \item All robots other than the defending goalkeeper must be behind the defending team's penalty mark.
+\end{itemize}
+
+When the \texttt{ready} time ends, the GameController transitions to \texttt{set} with the penalty kick sub-state active. The following actions take place:
+
+\begin{itemize}
+  \item If the defending goalkeeper is not positioned correctly, it is manually placed on the closest point of the goal line that is not blocked by a goal post. The goalkeeper is moved in a direction perpendicular to the goal line, and its orientation is left unchanged.
+  \item The positioning rules above enter into effect. Robots that violate them are penalized for illegal position.
+  \item The referees position the ball on the penalty mark.
+\end{itemize}
+
+The head referee commences the penalty kick by blowing the whistle once and calling ``Playing''. The GameController activates the \texttt{playing} state after the standard delay (\cf~\cref{sec:state_set}). During this state:
+
+\begin{itemize}
+  \item The defending goalkeeper must remain on its feet (it is not allowed to "dive") until the ball is touched by the kicking team or the penalty kick is complete.
+  \item The positioning rules remain into effect for the same duration.
+\end{itemize}
+
+The time limit for the penalty kick is \qty{\PenaltyKickTime}{\second} after play begins. The penalty kick ends when:
+\begin{itemize}
+  \item The ball comes to a complete stop after the first contact by the striker robot.
+  \item The striker robot touches the ball a second time after the ball has clearly moved.
+  \item The ball leaves the field of play.
+  \item The time limit expires.
+  \item A goal is scored.
+\end{itemize}
+
+A goal is awarded to the attacking team if the ball completely crosses the goal line between the goalposts and under the crossbar before the penalty kick ends, provided no infringement has occurred.
+
+\paragraph{Infringements and Sanctions}
+
+If the goalkeeper violates the positioning rules (leaves the goal line early or dives before the striker touches the ball), the penalty kick ends immediately and a goal is awarded to the attacking team.
+
+If the striker violates the rules (touches the ball a second time after it has moved), the penalty kick ends immediately with no goal awarded.
+
+All standard rules such as Ball Holding and Pushing are applied during the penalty kick, but they do not result in additional free kicks. A goalkeeper will not be penalized for inactivity during a penalty kick, provided it is actively attempting to defend the goal.
+
+%moved up from below
+\sublaw{Penalty Kick Shoot-Out}
+\label{sec:penalty_shoot_out}
+
+A penalty kick shoot-out is used to determine the outcome of a tied game when an outcome is required (for example, during knockout rounds, quarterfinals, semifinals, third place match, or final).
+
+All penalty kicks are taken against the same goal.\footnote{Which goal to use for the shoot-out is decided in agreement with the teams, or otherwise by a coin toss.}
+
+The team listed first on the competition schedule will have the striker robot for the first penalty kick. Subsequently, both teams take kicks alternately. The penalty kick shoot-out will consist of three penalty kicks per team. A team that has scored the most goals at the conclusion of these will be declared the winner. A winner can also be declared before the conclusion of the penalty shoot-out if a team can no longer win mathematically. If the two teams remain tied after three penalty kicks, then a sudden death shoot-out will follow until a definite winner is found.
+
+Before the penalty shoot-out begins, each team must present to referees up to 6 prepared robots that may participate in the penalty shoot-out. No robots may be added once the penalty shoot-out starts. Robots that will not participate in the shoot-out must not be on the wireless network and must stay outside of the field. All participating robots must be wearing the correct jersey for their player number and no duplicate numbers are permitted.
+
+During each penalty kick of the shoot-out, the robots are controlled by the GameController and the referee's whistle. Robot handlers cannot press buttons on their robots while the penalty kick is in progress. Before the penalty kick begins and after it ends, robot handlers are allowed to press buttons on their robots to switch them between a mode suitable for handling and one suitable for playing, if so required by their safety measures.
+
+\paragraph{Penalty Kick Procedure}
+\label{sec:pso_kick}
+
+A penalty kick is carried out with one striker robot and one opposing goalkeeper. Before each penalty kick, both teams must select the robot to participate (as goalkeeper or striker). The team leader communicates the selection to the head referee by privately handing the referee a card with their chosen number. Alternatively, the team leader may communicate their selection verbally if they prefer. After both teams have selected their player, the GameController operator selects the requested striker and goalkeeper robots and the GameController communicates that all non-selected robots are substitutes and should remain inactive. The GameController indicates which team has the striker robot in the current penalty kick.
+
+The referees place the ball on the penalty mark closest to the goal being defended.
+
+Robot handlers of the respective teams place the striker and goalkeeper robots. The striker robot is positioned on the edge of the penalty area, facing the ball and the goal. The goalkeeper is placed with its feet on the goal line and in the center of the goal. Neither robot is permitted to locomote during the \texttt{set} state.
+
+The head referee commences the penalty kick by blowing the whistle once and calling ``Playing''. The GameController activates the \texttt{playing} state after the standard delay.
+
+The time limit for the striker is \qty{\PenaltyShootoutKickTime}{\second} after the penalty kick starts. A penalty kick is over when the ball has come to a full stop after the first contact by the striker robot. The striker robot is not allowed to play the ball a second time after the ball has clearly moved, otherwise the penalty kick ends immediately. A goal is awarded to the attacking team if a goal has been scored (the ball has completely crossed the goal line) before the penalty kick is over. Otherwise, the score is unchanged.
+
+The goalkeeper robot must always be in contact with the goal line and must remain on its feet until the striker robot touches the ball. The goalkeeper is only permitted to ``dive'' and be off its feet after the attacking robot has touched the ball. If the goalkeeper violates these rules, the penalty kick ends immediately and a goal is awarded to the attacking team.
+
+All rules such as Ball Holding and Pushing are applied during the penalty kick. A goalkeeper will not be penalized for inactivity during a penalty kick, provided it is actively attempting to defend.
+
+\paragraph{Sudden Death Shoot-Out}
+\label{sec:sudden_death_shoot_out}
+
+If teams remain tied after the initial three penalty kicks each, sudden death begins. Teams take one additional penalty kick each, and the game decision is made as follows:
+
+Each kick is ranked in one of the following categories (from best to worst):
+\begin{enumerate}
+  \item Goal scored
+  \item Kick at the goal that is blocked by the goalkeeper
+  \item Kick that hits a goalpost
+  \item Kick that crosses the goal line next to the goalposts
+  \item Any other kick
+  \item No kick
+\end{enumerate}
+
+If both teams' kicks rank in different categories, the team with the higher ranked kick wins. Otherwise, the sudden death is repeated. If after 3 sudden death penalty kicks there is still no winner, the referee will toss a coin to decide the game.
+

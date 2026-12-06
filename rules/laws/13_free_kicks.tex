@@ -1,0 +1,116 @@
+% !TeX root = ../../Rules.tex
+% !TeX spellcheck = en_US
+\law{13}{Free Kicks}
+\label{sec:free_kick}
+
+A free kick is a method of restarting play after various stoppages.
+
+A free kick is initiated in the following situations:
+\begin{itemize}
+  \item When the ball goes over the touchlines, termed \emph{Kick-in} or \emph{Throw-in} (\cf~\cref{sec:kick_in}).
+  \item When the ball goes over the goal line having last touched a player of the defending team, termed \emph{Corner Kick} (\cf~\cref{sec:corner_kick}).
+  \item When the ball goes over the goal line having last touched a player of the attacking team, termed \emph{Goal Kick} (\cf~\cref{sec:goal_kick}).
+  \item When an infringement is awarded that requires play to be stopped (\cf~\cref{sec:fouls_misconduct}), termed a \emph{Pushing Free Kick}.
+\end{itemize}
+
+The head referee will announce a free kick by calling one of:
+\begin{enumerate}
+  \item ``Kick-in \textless color\textgreater'' / ``Throw-in \textless color\textgreater'' for the team awarded the kick-in.
+  \item ``Corner Kick \textless color\textgreater'' for the team awarded the corner kick.
+  \item ``Goal Kick \textless color\textgreater'' for the team awarded the goal kick.
+  \item ``Foul \textless offending color\textgreater \textless offending number\textgreater'' for pushing free kicks.
+\end{enumerate}
+
+The GameController will then activate the sub-state for the respective free kick.
+The team awarded the free kick (termed the \emph{attacking team}) has \qty{\FreeKickTime}{\second} to complete the kick.
+Free kicks are classified as either \textbf{direct} or \textbf{indirect} (see~\cref{sec:direct_free_kick,sec:indirect_free_kick}).
+
+\sublaw{Direct Free Kick}
+\label{sec:direct_free_kick}
+
+A direct free kick allows the attacking team to score a goal directly from the kick:
+\begin{itemize}
+  \item If a direct free kick is kicked directly into the opponent's goal by the attacking team, a goal is awarded.
+  \item If a direct free kick is kicked directly into the team's own goal, a corner kick is awarded to the opposing team.
+\end{itemize}
+
+The following set plays are direct free kicks: \emph{Corner Kick}, \emph{Goal Kick}, and \emph{Pushing Free Kick}.
+
+Note: If the attacking team fails to execute the free kick within the time limit, the defending team may also score directly (see Failed Free Kick in~\cref{sec:free_kick_execution}).
+
+\sublaw{Indirect Free Kick}
+\label{sec:indirect_free_kick}
+
+An indirect free kick requires the ball to be touched by another player before the attacking team can score a goal:
+\begin{itemize}
+  \item A goal can only be scored by the attacking team if the ball has been touched by another player (of either team) after the kick, before being kicked again into the goal.
+  \item If an indirect free kick is kicked directly into the opponent's goal by the attacking team without touching another player, a goal kick is awarded to the opposing team.
+  \item If an indirect free kick is kicked directly into the team's own goal, a corner kick is awarded to the opposing team.
+\end{itemize}
+
+The following set plays are indirect free kicks: \emph{Kick-in} / \emph{Throw-in}.
+
+Note: If the attacking team fails to execute the free kick within the time limit, the defending team may score directly without the indirect requirement (see Failed Free Kick in~\cref{sec:free_kick_execution}).
+
+% \sublaw{Visual Gesture}
+% \label{sec:free_kick_gesture}
+
+% \todo{Define visual gesture requirements for different divisions}
+
+% The referee communicates which team is to take the free kick via a visual gesture.
+% The gesture consists of raising one arm horizontally and sideways, parallel to the field line, while the other arm remains at rest.
+% The raised arm points towards the defending team's goal (\ie the goal of the team that is \textit{not} taking the free kick).
+
+% This gesture must be held for at least 5 seconds after the GameController signal is sent.
+% The referee should stand as close as possible to the T-junction joining the halfway line to the touchline opposite to the technical area.
+
+\sublaw{Execution}
+\label{sec:free_kick_execution}
+
+The referee places the ball according to the type of free kick (see~\cref{sec:kick_in,sec:goal_kick,sec:corner_kick} for specific ball placement rules).
+For a \emph{Pushing Free Kick}, the ball is left in place.
+
+\paragraph{Ball Position and Placement}
+All free kicks are taken from the place where the offense occurred, except:
+\begin{itemize}
+\item Indirect free kicks to the attacking team for an offense inside the opponents' penalty area are taken from the nearest point on the penalty area line which runs parallel to the goal line.
+\item Free kicks to the defending team in their goal area may be taken from anywhere in that area.
+\end{itemize}
+
+When the referee calls for a free kick, play must also be stopped (see~\cref{sec:state_emergency_stop}). Once the robots become stationary, the referees will place the ball in the appropriate position. Then, the head referee gives the signal to resume play and commence the free kick.
+
+The ball must be stationary as play resumes, and is in play when it is kicked and clearly moves as determined by the referee. The ball is also considered in play \qty{\FreeKickTime}{\second} after the referee gave the signal.
+
+\paragraph{Avoidance Region and Distance Requirements}
+During a free kick, only the attacking team may approach within the avoidance region of the ball. For all free kicks, the avoidance region is the center circle radius for the respective field size (see Table~\ref{tab:field_dim}). This means the same exclusion zone as during kick-off applies to all free kicks, an opponent robot must remain outside this radius from the ball until it is in play.
+
+Until the ball is in play, all opponents must remain outside of this avoidance region, unless they are on their own goal line between the goalposts, and outside the penalty area for free kicks inside the opponents' penalty area. Any players that find themselves in violation of these restrictions as the free kick is awarded must immediately make an effort to move away from the ball to outside the avoidance region until the violation is corrected.
+
+Defensive robots that violate this rule are penalized with ``Illegal Positioning'' (\cf~\cref{sec:illegal_positioning}), which results in a standard removal penalty (\cf~\cref{sec:removal_penalty}).
+Additional penalties against any further robots during the free kick, including pushing, do not result in an additional free kick but still incur the appropriate removal penalty.
+
+\paragraph{Sanctions and Retakes}
+If, when a free kick is taken, an opponent is violating the rules above in a way that directly interferes with the free kick (e.g. unduly changing the trajectory of the ball or physically disturbing the kicker), the kick is retaken (in addition to the normal removal penalty).
+
+Note that a defensive robot that had found itself already inside the avoidance zone as the free kick was called cannot be penalized if the kick is taken before it had time to leave, as long as it had been making an effort to move away from the ball. This is an exception to the rule above.
+
+\paragraph{Completion}
+
+A free kick is deemed completed and play returns to normal when:
+\begin{itemize}
+  \item The attacking team moves the ball clearly (except for a robot getting up, which is exempt from this rule), or
+  \item The \qty{\FreeKickTime}{\second} time period expires (or game time expires).
+\end{itemize}
+
+The head referee announces completion by calling ``Ball Free'', and the GameController resumes the \texttt{playing} state.
+
+\paragraph{Failed Free Kick}
+
+If the attacking team fails to execute the free kick within the allotted \qty{\FreeKickTime}{\second}, the free kick expires and play resumes normally.
+In this situation:
+\begin{itemize}
+  \item The defending team may play the ball immediately after the free kick expires.
+  \item If the defending team plays the ball first (before the originally attacking team), they may score a direct goal regardless of whether the original free kick was direct or indirect.
+\end{itemize}
+
+\textbf{Example:} The blue team is awarded a kick-in (indirect free kick) but does not play the ball within \qty{\FreeKickTime}{\second}. The referee calls ``Ball Free''. A red robot immediately kicks the ball directly into the blue goal. The goal counts, as the failed-free-kick exception allows the defending team to score directly.
