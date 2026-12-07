@@ -31,7 +31,7 @@ A match is played by two teams, each with a \textbf{maximum} number of players d
         Middle & 5 \\
         Large & 5 \\
     \end{tblr}
-    \caption{Number of players}
+    \caption{Number of players per division.}
     \label{tab:number_of_players}
 \end{table}
 
@@ -86,43 +86,50 @@ robots must not use their arms to provide continuous support for locomotion, suc
 
 All robots participating in the \leaguenameabbr must comply with the following restrictions:
 
-The length of the legs $H_{leg}$, including the feet, satisfies 0.35{\textperiodcentered}$H_{top}$ ${\leq}$ $H_{leg}$ ${\leq}$ 0.7{\textperiodcentered}$H_{top}$,  where $H_{top}$ is the height of the top of the robot.
+$H_{\mathrm{top}}$ is defined as the height of the robot when standing upright (with fully extended knees).
+$H_{\mathrm{top}}$ is measured with the head of the robot oriented in such a way that it is tilted to either its maximum upwards tilt angle or the horizon line, whichever is lower.
+
+The length of the legs $H_{\mathrm{leg}}$, including the feet, satisfies $0.35\cdot H_{\mathrm{top}}{\leq}H_{\mathrm{leg}}{\leq}0.7\cdot H_{\mathrm{top}}$, where $H_{\mathrm{top}}$ is the height of the top of the robot.
 The length of the leg is measured from the first rotating joint where its axis lies in the plane parallel to the standing ground to the tip of the foot.
 
-A classic piece of human anatomy and art history, Leonardo da Vinci’s “Vitruvian Man” famously depicts a man whose arm span is equal to his height, creating a 1:1 ratio.
-Therefore, the arm span, $A_{span}$, including the hands, should satisfy 0.8{\textperiodcentered}$H_{top}$ ${\leq}$ $A_{span}$ ${\leq}$ 1.2{\textperiodcentered}$H_{top}$.
+A classic piece of human anatomy and art history, Leonardo da Vinci's ``Vitruvian Man'' famously depicts a man whose arm span is equal to his height, creating a 1:1 ratio.
+Therefore, the arm span, $A_{\mathrm{span}}$, including the hands, should satisfy $0.8\cdot H_{\mathrm{top}}{\leq}A_{\mathrm{span}}{\leq}1.2\cdot H_{\mathrm{top}}$.
 
-Based on $H_{top}$, the following size restrictions apply for each division:
-%
-\begin{itemize}
-\item Small:  $H_{top}$ ${\leq}$ 1.1 meters;
-\item Middle: $H_{top}$ ${\leq}$ 1.25 meters;
-\item Large:  $H_{top}$ ${\leq}$ 1.9 meters.
-\end{itemize}
-
-$H_{top}$ is defined as the height of the robot when standing upright (with fully extended knees).
-$H_{top}$ is measured with the head of the robot oriented in such a way that it
-is tilted to either its maximum upwards tilt angle or the horizon line,
-whichever is lower.
-
-The height of the head $H_{head}$, including the neck, satisfies $0.1 \cdot H_{top} \leq H_{head} \leq 0.3 \cdot H_{top}$, where $H_{head}$ is defined as the vertical distance from the axis of the first arm joint at the shoulder to the top of the head.
+The height of the head $H_{\mathrm{head}}$, including the neck, satisfies $0.1 \cdot H_{\mathrm{top}} \leq H_{\mathrm{head}} \leq 0.3 \cdot H_{\mathrm{top}}$, where $H_{\mathrm{head}}$ is defined as the vertical distance from the axis of the first arm joint at the shoulder to the top of the head.
 
 \paragraph{Weight Restrictions}
 
 The robot's Body-Mass Index (BMI) is defined as follows:
-$\mathrm{BMI} = \frac{M}{{H_{top}}^2}$,
-where $M$ is the mass of the robot in kg and $H_{top}$ its height in meters.
+$\mathrm{BMI} = \frac{M}{{H_{\mathrm{top}}}^2}$,
+where $M$ is the mass of the robot in kg and $H_{\mathrm{top}}$ its height in meters.
 
 The Body Mass Index (BMI) of the robot should be: $5 \leq \mathrm{BMI} \leq 30$.
 
-The following weight restrictions apply for each division:
-%
-\begin{itemize}
-\item Small:  Weight${\leq}$ 15 kilograms;
-\item Middle: Weight ${\leq}$ 25 kilograms;
-\item Large:  Weight ${\leq}$ 80 kilograms.
-\end{itemize}
+\paragraph{Division-based Restrictions on Height and Weight}
 
+Further limits apply per division as given in \cref{tab:division_size_limits}.
+A robot is only allowed to compete in the lowest (\ie first in that table) division for which it meets the limits.
+This uniquely assigns a robot to a division.
+
+\begin{table}[h]
+    \centering
+    \begin{tblr}{
+        colspec = {X[l] X[c] X[c]},
+        width=\linewidth,
+        hlines,
+        vlines,
+        row{1} = {font=\bfseries}, % header
+    }% begin tblr
+        Division & $H_{\mathrm{top}} \leq \ldots$ & $M \leq \ldots$ \\
+        Small & \qty{1.10}{\meter} & \qty{15}{\kilo\gram} \\
+        Middle & \qty{1.25}{\meter} & \qty{25}{\kilo\gram} \\
+        Large & \qty{1.90}{\meter} & \qty{80}{\kilo\gram} \\
+    \end{tblr}
+    \caption{Upper height and weight limits per division.}
+    \label{tab:division_size_limits}
+\end{table}
+
+Robots taller than \qty{1.9}{\meter} or heavier than \qty{80}{\kilo\gram} are currently not allowed in the \leaguenameabbr.
 
 \sublaw{Approved Standard Platforms}
 \label{sec:approved-standard-platforms}
