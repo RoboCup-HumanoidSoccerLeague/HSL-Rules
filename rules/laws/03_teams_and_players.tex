@@ -82,28 +82,28 @@ The design of the robot's arms, including their length and placement, shall perm
 Arm configurations that enable behaviors significantly different from those of humans are not permitted. In particular,
 robots must not use their arms to provide continuous support for locomotion, such as walking on arms or using arms as additional legs.
 
-\paragraph{Size Restrictions}
+\paragraph{General Restrictions on Size and Weight}
 
-All robots participating in the \leaguenameabbr must comply with the following restrictions:
+All robots participating in the \leaguenameabbr must comply with restrictions based on the following quantities:
 
-$H_{\mathrm{top}}$ is defined as the height of the robot when standing upright (with fully extended knees).
-$H_{\mathrm{top}}$ is measured with the head of the robot oriented in such a way that it is tilted to either its maximum upwards tilt angle or the horizon line, whichever is lower.
+\begin{itemize}
+  \item $H_{\mathrm{top}}$ is defined as the height of the robot when standing upright (with fully extended knees).
+    $H_{\mathrm{top}}$ is measured with the head of the robot oriented in such a way that it is tilted to either its maximum upwards tilt angle or the horizon line, whichever is lower.
+  \item The length of a leg $H_{\mathrm{leg}}$, including the feet, is measured from the first rotating joint where its axis lies in the plane parallel to the standing ground to the tip of the foot.
+  \item The height of the head $H_{\mathrm{head}}$, including the neck, is defined as the vertical distance from the axis of the first arm joint at the shoulder to the top of the head.
+  \item The arm span $A_{\mathrm{span}}$ includes the hands.
+  \item The mass $M$ is measured including all equipment that is carried during a match, in particular the battery.
+  \item The Body Mass Index (BMI) is defined as the ratio $\mathrm{BMI} = \frac{M}{{H_{\mathrm{top}}}^2}$.
+\end{itemize}
 
-The length of the legs $H_{\mathrm{leg}}$, including the feet, satisfies $0.35\cdot H_{\mathrm{top}}{\leq}H_{\mathrm{leg}}{\leq}0.7\cdot H_{\mathrm{top}}$, where $H_{\mathrm{top}}$ is the height of the top of the robot.
-The length of the leg is measured from the first rotating joint where its axis lies in the plane parallel to the standing ground to the tip of the foot.
+The restrictions are as follows:
 
-A classic piece of human anatomy and art history, Leonardo da Vinci's ``Vitruvian Man'' famously depicts a man whose arm span is equal to his height, creating a 1:1 ratio.
-Therefore, the arm span, $A_{\mathrm{span}}$, including the hands, should satisfy $0.8\cdot H_{\mathrm{top}}{\leq}A_{\mathrm{span}}{\leq}1.2\cdot H_{\mathrm{top}}$.
-
-The height of the head $H_{\mathrm{head}}$, including the neck, satisfies $0.1 \cdot H_{\mathrm{top}} \leq H_{\mathrm{head}} \leq 0.3 \cdot H_{\mathrm{top}}$, where $H_{\mathrm{head}}$ is defined as the vertical distance from the axis of the first arm joint at the shoulder to the top of the head.
-
-\paragraph{Weight Restrictions}
-
-The robot's Body-Mass Index (BMI) is defined as follows:
-$\mathrm{BMI} = \frac{M}{{H_{\mathrm{top}}}^2}$,
-where $M$ is the mass of the robot in kg and $H_{\mathrm{top}}$ its height in meters.
-
-The Body Mass Index (BMI) of the robot should be: $5 \leq \mathrm{BMI} \leq 30$.
+\begin{itemize}
+  \item Leg length in relation to total height: $0.35 \cdot H_{\mathrm{top}} \leq H_{\mathrm{leg}} \leq 0.7 \cdot H_{\mathrm{top}}$
+  \item Head height in relation to total height: $0.1 \cdot H_{\mathrm{top}} \leq H_{\mathrm{head}} \leq 0.3 \cdot H_{\mathrm{top}}$
+  \item Arm span in relation to total height: $0.8 \cdot H_{\mathrm{top}} \leq A_{\mathrm{span}} \leq 1.2 \cdot H_{\mathrm{top}}$
+  \item BMI: $\qty{5}{\kilo\gram\per\square\meter} \leq \mathrm{BMI} \leq \qty{30}{\kilo\gram\per\square\meter}$
+\end{itemize}
 
 \paragraph{Division-based Restrictions on Height and Weight}
 
